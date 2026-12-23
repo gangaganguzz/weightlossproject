@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block title %}Weight Calculation | Weight Tracker{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center mt-4">
+
+    <div class="col-md-8 col-lg-7">
+
+        <div class="card shadow p-4">
+
+            <h2 class="text-center text-success fw-bold mb-4">
+                Weight Calculation
+            </h2>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-danger">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label class="form-label">Start Date</label>
+
+                    <input type="date"
+                           name="start_date"
+                           class="form-control"
+                           value="{{ start_date|default:'' }}"
+                           required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">End Date</label>
+
+                    <input type="date"
+                           name="end_date"
+                           class="form-control"
+                           value="{{ end_date|default:'' }}"
+                           required>
+                </div>
+
+                <button type="submit"
+                        class="btn btn-success w-100">
+                    Calculate Weight Change
+                </button>
+
+            </form>
+
+            {% if result %}
+                <div class="alert alert-success text-center mt-4">
+                    <h5 class="mb-0">{{ result }}</h5>
+                </div>
+            {% endif %}
+
+            <div class="text-center mt-3">
+                <a href="{% url 'weight_list' %}"
+                   class="text-success text-decoration-none">
+                    Back to Dashboard
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,82 @@
+
+{% extends 'base.html' %}
+
+{% block title %}My Profile | Weight Tracker{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center mt-5">
+
+    <div class="col-md-6 col-lg-5">
+
+        <div class="card shadow p-4">
+
+            <div class="text-center mb-4">
+
+                <div class="bg-success text-white rounded-circle
+                            d-inline-flex justify-content-center
+                            align-items-center"
+                     style="width: 90px; height: 90px; font-size: 35px;">
+                    👤
+                </div>
+
+                <h2 class="text-success fw-bold mt-3">
+                    My Profile
+                </h2>
+
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label text-muted">Username</label>
+                <input type="text"
+                       class="form-control"
+                       value="{{ profile_user.username }}"
+                       readonly>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label text-muted">First Name</label>
+                <input type="text"
+                       class="form-control"
+                       value="{{ profile_user.first_name }}"
+                       readonly>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label text-muted">Last Name</label>
+                <input type="text"
+                       class="form-control"
+                       value="{{ profile_user.last_name }}"
+                       readonly>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label text-muted">Email</label>
+                <input type="email"
+                       class="form-control"
+                       value="{{ profile_user.email }}"
+                       readonly>
+            </div>
+
+            <a href="{% url 'edit_profile' %}"
+               class="btn btn-outline-success w-100 mb-2">
+                ✏️ Edit Profile
+            </a>
+
+            <a href="{% url 'change_password' %}"
+               class="btn btn-outline-success w-100 mb-2">
+                🔒 Change Password
+            </a>
+
+            <a href="{% url 'weight_list' %}"
+               class="btn btn-success w-100">
+                Back to Dashboard
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

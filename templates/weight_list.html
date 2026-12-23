@@ -1,0 +1,137 @@
+{% extends 'base.html' %}
+{% load tz %}
+
+{% block title %}Dashboard | Weight Tracker{% endblock %}
+
+{% block content %}
+
+<div class="card shadow p-4">
+
+    <h2 class="text-success fw-bold mb-4">
+        Weight Records
+    </h2>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-success">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="mb-3">
+        <a href="{% url 'add_weight' %}" class="btn btn-success">
+            + Add Weight
+        </a>
+
+        <a href="{% url 'weight_loss' %}" class="btn btn-outline-success">
+            Calculate Weight Change
+        </a>
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table table-bordered table-hover text-center">
+
+            <thead class="table-success">
+                <tr>
+                    <th>Sl No</th>
+                    <th>Weight (kg)</th>
+                    <th>Date</th>
+                    <th>Added Time</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for item in page_obj %}
+
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+
+                    <td>{{ item.weight }} kg</td>
+
+                    <td>{{ item.date|date:"d-m-Y" }}</td>
+
+                    <td>
+                        {{ item.added_at|localtime|date:"h:i A" }}
+                    </td>
+
+                    <td>
+                        <a href="{% url 'edit_weight' item.id %}"
+                           class="btn btn-warning btn-sm">
+                            Edit
+                        </a>
+
+                        <form method="POST"
+                              action="{% url 'delete_weight' item.id %}"
+                              class="d-inline"
+                              onsubmit="return confirm('Are you sure you want to delete this record?')">
+
+                            {% csrf_token %}
+
+                            <button type="submit"
+                                    class="btn btn-danger btn-sm">
+                                Delete
+                            </button>
+
+                        </form>
+                    </td>
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="5" class="text-muted">
+                        No weight records found.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% if page_obj.has_other_pages %}
+
+    <nav>
+        <ul class="pagination justify-content-center">
+
+            {% if page_obj.has_previous %}
+            <li class="page-item">
+                <a class="page-link"
+                   href="?page={{ page_obj.previous_page_number }}">
+                    Previous
+                </a>
+            </li>
+            {% endif %}
+
+            {% for num in page_obj.paginator.page_range %}
+            <li class="page-item {% if page_obj.number == num %}active{% endif %}">
+                <a class="page-link" href="?page={{ num }}">
+                    {{ num }}
+                </a>
+            </li>
+            {% endfor %}
+
+            {% if page_obj.has_next %}
+            <li class="page-item">
+                <a class="page-link"
+                   href="?page={{ page_obj.next_page_number }}">
+                    Next
+                </a>
+            </li>
+            {% endif %}
+
+        </ul>
+    </nav>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

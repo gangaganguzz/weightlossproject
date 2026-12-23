@@ -1,0 +1,111 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Home | Weight Tracker{% endblock %}
+
+{% block content %}
+
+<section class="py-5">
+
+    <div class="row align-items-center">
+
+        <div class="col-lg-7">
+
+            <h1 class="display-4 text-success fw-bold">
+                Welcome to Weight Tracker
+            </h1>
+
+            <h4 class="text-secondary mt-3">
+                Track Your Daily Weight Progress
+            </h4>
+
+            <p class="text-muted mt-4">
+                Keep track of your daily weight records,
+                manage your weight history and calculate
+                weight changes between two dates.
+            </p>
+
+            <div class="mt-4">
+
+                <a href="{% url 'signup' %}"
+                   class="btn btn-success btn-lg me-2">
+                    Get Started
+                </a>
+
+                <a href="{% url 'login' %}"
+                   class="btn btn-outline-success btn-lg">
+                    Login
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-5 mt-5 mt-lg-0">
+
+            <div class="card shadow p-5 text-center">
+
+                <div style="font-size: 75px;">
+                    ⚖️
+                </div>
+
+                <h3 class="text-success mt-3">
+                    Your Weight Journey
+                </h3>
+
+                <p class="text-muted mt-3">
+                    Record your weight, view your history
+                    and understand your progress over time.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="py-4">
+
+    <h2 class="text-center text-success mb-4">
+        Our Features
+    </h2>
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100 p-3 text-center">
+                <h2>📝</h2>
+                <h5 class="text-success">Daily Weight Records</h5>
+                <p class="text-muted">
+                    Add and manage your daily weight records.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100 p-3 text-center">
+                <h2>📊</h2>
+                <h5 class="text-success">Weight History</h5>
+                <p class="text-muted">
+                    View your weight records with pagination.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100 p-3 text-center">
+                <h2>📅</h2>
+                <h5 class="text-success">Weight Calculation</h5>
+                <p class="text-muted">
+                    Calculate weight changes between two dates.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

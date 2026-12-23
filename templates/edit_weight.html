@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}Edit Weight | Weight Tracker{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center mt-5">
+
+    <div class="col-md-6 col-lg-5">
+
+        <div class="card shadow p-4">
+
+            <h2 class="text-center text-success fw-bold mb-4">
+                Edit Weight
+            </h2>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-danger">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="POST"
+                  onsubmit="return confirm('Are you sure you want to update this weight?')">
+
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label class="form-label">Weight (kg)</label>
+
+                    <input type="number"
+                           name="weight"
+                           class="form-control"
+                           value="{{ weight.weight }}"
+                           step="0.1"
+                           min="0.1"
+                           required>
+                </div>
+
+                <button type="submit"
+                        class="btn btn-success w-100">
+                    Update Weight
+                </button>
+
+            </form>
+
+            <div class="text-center mt-3">
+                <a href="{% url 'weight_list' %}"
+                   class="text-success text-decoration-none">
+                    Back to Dashboard
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

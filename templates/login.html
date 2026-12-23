@@ -1,0 +1,79 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Login | Weight Tracker{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center mt-5">
+
+    <div class="col-md-6 col-lg-5">
+
+        <div class="card shadow p-4">
+
+            <h2 class="text-center text-success fw-bold mb-2">
+                Welcome Back
+            </h2>
+
+            <p class="text-center text-muted mb-4">
+                Login to your account
+            </p>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert {% if message.tags == 'success' %}alert-success{% else %}alert-danger{% endif %} alert-dismissible fade show"
+                         role="alert">
+
+                        {{ message }}
+
+                        <button type="button"
+                                class="btn-close"
+                                data-bs-dismiss="alert">
+                        </button>
+
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label class="form-label">Username</label>
+                    <input type="text"
+                           name="username"
+                           class="form-control"
+                           placeholder="Enter username"
+                           required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Password</label>
+                    <input type="password"
+                           name="password"
+                           class="form-control"
+                           placeholder="Enter password"
+                           required>
+                </div>
+
+                <button type="submit"
+                        class="btn btn-success w-100">
+                    Login
+                </button>
+
+            </form>
+
+            <p class="text-center mt-3 mb-0">
+                Don't have an account?
+                <a href="{% url 'signup' %}" class="text-success">
+                    Sign Up
+                </a>
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
