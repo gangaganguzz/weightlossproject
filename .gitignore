@@ -24,4 +24,9 @@ media/
 # OS
 .DS_Store
 Thumbs.db
+
+# Database Backups
+db_backup_before_mysql.sqlite3
+data_backup.json
+*.sqlite3
 ```
